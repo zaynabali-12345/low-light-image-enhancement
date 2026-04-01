@@ -1,0 +1,337 @@
+/* ================================================
+   LUMINA – Footer Styles
+   ================================================ */
+
+/* ── Footer Shell ── */
+.lf-footer {
+  position: relative;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 6, 12, 0.98) 30%);
+  border-top: 1px solid rgba(0, 245, 255, 0.12);
+  overflow: hidden;
+  font-family: var(--font-body, 'Exo 2', sans-serif);
+}
+
+/* Top glow line */
+.lf-footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 20%; right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.5), transparent);
+}
+
+/* Ambient radial under-glow */
+.lf-footer::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 200px;
+  background: radial-gradient(ellipse, rgba(0, 50, 70, 0.35) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Main grid ── */
+.lf-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 32px 48px;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Brand Column ── */
+.lf-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.lf-logo-icon { width: 36px; height: 36px; }
+.lf-logo-icon svg { width: 100%; height: 100%; filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.4)); }
+
+.lf-logo-name {
+  font-family: var(--font-display, 'Orbitron', monospace);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--text-bright, #e8f9ff);
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.4);
+}
+
+.lf-brand-desc {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-dim, rgba(100, 160, 190, 0.55));
+  margin-bottom: 28px;
+  max-width: 280px;
+}
+
+/* Socials */
+.lf-socials {
+  display: flex;
+  gap: 10px;
+}
+
+.lf-social {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 245, 255, 0.18);
+  background: rgba(0, 245, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--text-dim, rgba(100, 160, 190, 0.55));
+  transition: border-color 0.25s, color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+.lf-social:hover {
+  border-color: rgba(0, 245, 255, 0.5);
+  color: var(--cyan-core, #00f5ff);
+  background: rgba(0, 245, 255, 0.08);
+  box-shadow: 0 0 14px rgba(0, 245, 255, 0.2);
+}
+
+/* ── Link Columns ── */
+.lf-col-title {
+  font-family: var(--font-display, 'Orbitron', monospace);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cyan-core, #00f5ff);
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 12px;
+}
+.lf-col-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 24px; height: 1px;
+  background: var(--cyan-core, #00f5ff);
+  opacity: 0.5;
+}
+
+.lf-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lf-links a {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-dim, rgba(100, 160, 190, 0.55));
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.2s, padding-left 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lf-links a::before {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: rgba(0, 245, 255, 0.3);
+  flex-shrink: 0;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.lf-links a:hover {
+  color: var(--text-bright, #e8f9ff);
+  padding-left: 4px;
+}
+.lf-links a:hover::before {
+  background: var(--cyan-core, #00f5ff);
+  box-shadow: 0 0 6px var(--cyan-core, #00f5ff);
+}
+
+/* ── Divider ── */
+.lf-divider {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 1;
+}
+.lf-divider-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.15), rgba(0, 245, 255, 0.15), transparent);
+}
+
+/* ── Bottom bar ── */
+.lf-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 32px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.lf-copy {
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--text-dim, rgba(100, 160, 190, 0.55));
+  letter-spacing: 0.04em;
+}
+.lf-copy span { color: rgba(0, 245, 255, 0.5); }
+
+.lf-bottom-links {
+  display: flex;
+  gap: 24px;
+}
+.lf-bottom-links a {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-dim, rgba(100, 160, 190, 0.55));
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.lf-bottom-links a:hover { color: var(--cyan-core, #00f5ff); }
+
+/* Status indicator */
+.lf-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(0, 229, 176, 0.7);
+}
+.lf-status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--teal-accent, #00e5b0);
+  box-shadow: 0 0 8px var(--teal-accent, #00e5b0);
+  animation: footerPing 2.5s ease-in-out infinite;
+}
+@keyframes footerPing {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+/* ── Newsletter strip ── */
+.lf-newsletter {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 56px;
+  position: relative;
+  z-index: 1;
+}
+
+.lf-newsletter-inner {
+  background: rgba(0, 245, 255, 0.04);
+  border: 1px solid rgba(0, 245, 255, 0.14);
+  border-radius: 16px;
+  padding: 32px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+.lf-newsletter-inner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.4), transparent);
+}
+
+.lf-newsletter-copy {
+  flex: 1;
+  min-width: 240px;
+}
+.lf-newsletter-title {
+  font-family: var(--font-display, 'Orbitron', monospace);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--text-bright, #e8f9ff);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.lf-newsletter-desc {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--text-dim, rgba(100, 160, 190, 0.55));
+}
+
+.lf-newsletter-form {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  min-width: 280px;
+  max-width: 420px;
+}
+.lf-newsletter-input {
+  flex: 1;
+  padding: 11px 18px;
+  background: rgba(0, 10, 20, 0.7);
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  border-radius: 8px;
+  color: var(--text-bright, #e8f9ff);
+  font-family: var(--font-body, 'Exo 2', sans-serif);
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.25s;
+}
+.lf-newsletter-input::placeholder { color: rgba(100, 160, 190, 0.4); }
+.lf-newsletter-input:focus { border-color: rgba(0, 245, 255, 0.5); }
+
+.lf-newsletter-btn {
+  padding: 11px 22px;
+  background: linear-gradient(135deg, var(--cyan-core, #00f5ff), var(--teal-accent, #00e5b0));
+  border: none;
+  border-radius: 8px;
+  color: #010a12;
+  font-family: var(--font-display, 'Orbitron', monospace);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: box-shadow 0.25s, transform 0.2s;
+  white-space: nowrap;
+}
+.lf-newsletter-btn:hover {
+  box-shadow: 0 0 22px rgba(0, 245, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .lf-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  .lf-brand { grid-column: span 2; }
+}
+
+@media (max-width: 560px) {
+  .lf-main { grid-template-columns: 1fr; }
+  .lf-brand { grid-column: span 1; }
+  .lf-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .lf-bottom-links { flex-wrap: wrap; gap: 16px; }
+  .lf-newsletter-inner { padding: 24px; }
+  .lf-newsletter-form { flex-direction: column; }
+}

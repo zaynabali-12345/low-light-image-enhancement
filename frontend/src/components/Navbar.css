@@ -1,0 +1,464 @@
+/* ================================================
+   LUMINA – Underwater Robotic Enhancement Suite
+   Navbar Styles
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --ocean-void: #010a12;
+  --ocean-deep: #020f1e;
+  --ocean-mid: #041828;
+  --ocean-surface: #062035;
+
+  --cyan-core: #00f5ff;
+  --cyan-glow: #00c8d7;
+  --cyan-dim: rgba(0, 245, 255, 0.18);
+  --cyan-border: rgba(0, 245, 255, 0.35);
+
+  --teal-accent: #00e5b0;
+  --blue-pulse: #0057ff;
+
+  --glass-bg: rgba(4, 24, 40, 0.55);
+  --glass-border: rgba(0, 245, 255, 0.2);
+
+  --text-bright: #e8f9ff;
+  --text-mid: rgba(180, 230, 240, 0.75);
+  --text-dim: rgba(120, 180, 200, 0.5);
+
+  --nav-height: 72px;
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Exo 2', sans-serif;
+}
+
+/* ── Reset / Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--ocean-void);
+  color: var(--text-bright);
+  font-family: var(--font-body);
+  min-height: 100vh;
+
+  /* Animated grid background */
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: gridDrift 20s linear infinite;
+}
+
+@keyframes gridDrift {
+  0%   { background-position: 0 0, 0 0; }
+  100% { background-position: 48px 48px, 48px 48px; }
+}
+
+/* ── Navbar Shell ── */
+.lumina-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+
+  border-bottom: 1px solid var(--glass-border);
+
+  /* Subtle inner top highlight */
+  box-shadow:
+    0 1px 0 0 rgba(0, 245, 255, 0.12) inset,
+    0 4px 40px rgba(0, 10, 20, 0.8),
+    0 0 80px rgba(0, 70, 100, 0.15);
+}
+
+/* Animated scanning line across top of nav */
+.lumina-nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan-core),
+    var(--teal-accent),
+    transparent
+  );
+  animation: scanLine 4s ease-in-out infinite;
+}
+
+@keyframes scanLine {
+  0%   { left: -60%; opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* ── Nav Inner Layout ── */
+.lumina-nav__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* ── Logo Block ── */
+.lumina-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.lumina-logo__icon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+/* Hexagon SVG icon glow */
+.lumina-logo__icon svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 8px var(--cyan-core)) drop-shadow(0 0 20px rgba(0, 245, 255, 0.4));
+  animation: iconPulse 3s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% { filter: drop-shadow(0 0 6px var(--cyan-core)) drop-shadow(0 0 16px rgba(0, 245, 255, 0.35)); }
+  50%       { filter: drop-shadow(0 0 12px var(--cyan-core)) drop-shadow(0 0 30px rgba(0, 245, 255, 0.6)); }
+}
+
+.lumina-logo__wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.lumina-logo__name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--text-bright);
+  text-shadow:
+    0 0 10px rgba(0, 245, 255, 0.6),
+    0 0 30px rgba(0, 245, 255, 0.25);
+}
+
+.lumina-logo__name span {
+  color: var(--cyan-core);
+}
+
+.lumina-logo__sub {
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  color: var(--cyan-glow);
+  opacity: 0.7;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* ── Nav Links ── */
+.lumina-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+}
+
+.lumina-nav__links li a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 20px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  text-decoration: none;
+  border-radius: 6px;
+  transition: color 0.25s, background 0.25s;
+  overflow: hidden;
+}
+
+/* Hover shimmer fill */
+.lumina-nav__links li a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 245, 255, 0.07),
+    rgba(0, 229, 176, 0.04)
+  );
+  opacity: 0;
+  transition: opacity 0.25s;
+  border-radius: 6px;
+}
+
+/* Bottom glow bar */
+.lumina-nav__links li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 70%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--cyan-core), transparent);
+  border-radius: 2px;
+  transition: transform 0.3s ease;
+}
+
+.lumina-nav__links li a:hover {
+  color: var(--cyan-core);
+  text-shadow: 0 0 12px rgba(0, 245, 255, 0.5);
+}
+
+.lumina-nav__links li a:hover::before { opacity: 1; }
+.lumina-nav__links li a:hover::after  { transform: translateX(-50%) scaleX(1); }
+
+/* Link dot icon */
+.link-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cyan-core);
+  box-shadow: 0 0 6px var(--cyan-core);
+  opacity: 0;
+  transition: opacity 0.25s;
+  flex-shrink: 0;
+}
+
+.lumina-nav__links li a:hover .link-dot { opacity: 1; }
+
+/* ── CTA Button ── */
+.lumina-nav__cta {
+  flex-shrink: 0;
+}
+
+.btn-launch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ocean-void);
+  background: linear-gradient(135deg, var(--cyan-core), var(--teal-accent));
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.3s;
+
+  box-shadow:
+    0 0 20px rgba(0, 245, 255, 0.35),
+    0 0 40px rgba(0, 245, 255, 0.15),
+    0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Shine sweep */
+.btn-launch::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: btnShine 3s ease-in-out infinite 1.5s;
+}
+
+@keyframes btnShine {
+  0%   { left: -75%; }
+  40%  { left: 130%; }
+  100% { left: 130%; }
+}
+
+.btn-launch:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 30px rgba(0, 245, 255, 0.55),
+    0 0 60px rgba(0, 245, 255, 0.25),
+    0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.btn-launch:active {
+  transform: translateY(0);
+}
+
+.btn-launch__arrow {
+  font-size: 0.9rem;
+  transition: transform 0.2s;
+}
+
+.btn-launch:hover .btn-launch__arrow {
+  transform: translateX(3px);
+}
+
+/* ── Status Badge (left of CTA) ── */
+.lumina-nav__status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--teal-accent);
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.status-ping {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal-accent);
+  box-shadow: 0 0 8px var(--teal-accent);
+  position: relative;
+}
+
+.status-ping::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--teal-accent);
+  opacity: 0;
+  animation: pingRipple 2s ease-out infinite;
+}
+
+@keyframes pingRipple {
+  0%   { inset: -1px; opacity: 0.8; }
+  100% { inset: -8px; opacity: 0; }
+}
+
+/* ── Right cluster ── */
+.lumina-nav__right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ── Hamburger (mobile) ── */
+.lumina-nav__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.lumina-nav__hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--cyan-core);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+  box-shadow: 0 0 6px var(--cyan-core);
+}
+
+/* ── Mobile Menu ── */
+.lumina-nav__mobile {
+  display: none;
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  background: rgba(2, 12, 22, 0.96);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 16px 24px 24px;
+  flex-direction: column;
+  gap: 4px;
+  transform: translateY(-10px);
+  opacity: 0;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.lumina-nav__mobile.open {
+  display: flex;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.lumina-nav__mobile a {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.lumina-nav__mobile a:hover {
+  color: var(--cyan-core);
+  border-left-color: var(--cyan-core);
+  background: rgba(0, 245, 255, 0.05);
+}
+
+/* ── Responsive ── */
+@media (max-width: 820px) {
+  .lumina-nav__links,
+  .lumina-nav__status {
+    display: none;
+  }
+
+  .lumina-nav__hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .lumina-logo__sub {
+    display: none;
+  }
+
+  .lumina-nav__inner {
+    padding: 0 20px;
+  }
+}
